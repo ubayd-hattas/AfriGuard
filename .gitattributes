@@ -1,0 +1,3 @@
+# The V3 audit checks files against hashes recorded on a Windows checkout,
+# so text files need CRLF on every platform.
+* text=auto eol=crlf
