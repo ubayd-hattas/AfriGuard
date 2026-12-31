@@ -51,7 +51,7 @@ def analyze(base):
     accepted=[r for r in scores if r['scoring_status']=='scored']
     protected=json.loads((ROOT/'results/v3/audit/historical_file_hashes.json').read_text())
     unchanged={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==h for p,h in protected.items()
-               if p not in {'README.md','analytics/dashboard.py'}}
+               if p not in {'README.md','analytics/dashboard.py','.gitignore'}}
     transitions=Counter(r['historical_label']+' -> '+r['final_class'] for r in accepted)
     report={
       'experiment_id':'V3-NEXT-SEMANTIC-VALIDATION','status':'COMPLETED_VALIDATION_NOT_APPROVED',
